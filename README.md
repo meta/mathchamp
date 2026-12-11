@@ -1,4 +1,4 @@
-META's MathLib - Very fast, high quality, platform-independent
+Meta's MathLib - Fast, high quality, platform-independent
 ====
 
 Family of 37 high-precision math functions, guaranteeing same results across four backends: NEON, AVX2, AVX512 and SVE.
