@@ -10,6 +10,8 @@
 
 #include <arm_sve.h>
 
+#include "runtime.h"
+
 // Written for any SVE vector length. A Vec has to be a sized class member,
 // which SVE's sizeless types are not, so the length is fixed at compile time
 // with -msve-vector-bits=<N> (128, 256, 512, 1024 or 2048).
@@ -18,6 +20,7 @@
 #endif
 
 namespace mathlib {
+inline namespace MATHLIB_ABI {
 
 constexpr int kSveBits = __ARM_FEATURE_SVE_BITS;
 
@@ -32,6 +35,7 @@ typedef svfloat32_t sve_reg_float32_t
 typedef svfloat64_t sve_reg_float64_t
     __attribute__((arm_sve_vector_bits(kSveBits)));
 
+} // namespace MATHLIB_ABI
 } // namespace mathlib
 
 // single.h's SVE branches name the all-true predicate this way.
