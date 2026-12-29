@@ -35,8 +35,6 @@
 #include <string>
 #include <vector>
 
-#include <fmt/format.h>
-
 #include "functions.h"
 
 namespace {
@@ -214,16 +212,25 @@ int main(int argc, char** argv) {
         elements,
         samples);
     const double bytes = (f->arity + 1) * sizeof(float) * double(elements);
-    const std::string domain = f->arity == 1
-        ? fmt::format("[{:g}, {:g}]", d.a_lo, d.a_hi)
-        : fmt::format(
-              "[{:g}, {:g}] x [{:g}, {:g}]", d.a_lo, d.a_hi, d.b_lo, d.b_hi);
+    char domain[64];
+    if (f->arity == 1) {
+      std::snprintf(domain, sizeof domain, "[%g, %g]", d.a_lo, d.a_hi);
+    } else {
+      std::snprintf(
+          domain,
+          sizeof domain,
+          "[%g, %g] x [%g, %g]",
+          d.a_lo,
+          d.a_hi,
+          d.b_lo,
+          d.b_hi);
+    }
     std::printf(
         "%-10s %10.3f %12.3f   %s\n",
         f->name,
         bytes / t * 1e-9,
         t / double(elements) * 1e9,
-        domain.c_str());
+        domain);
     std::fflush(stdout);
     checksum += out[elements / 2];
   }

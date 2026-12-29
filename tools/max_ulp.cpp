@@ -45,8 +45,6 @@
 #include <thread>
 #include <vector>
 
-#include <fmt/format.h>
-
 #include "functions.h"
 
 namespace {
@@ -741,9 +739,10 @@ int main(int argc, char** argv) {
     const double seconds =
         std::chrono::duration<double>(std::chrono::steady_clock::now() - start)
             .count();
-    const std::string worst_b = f->arity == 2
-        ? fmt::format("{:a}", static_cast<double>(s.worst_b))
-        : "-";
+    char worst_b[32] = "-";
+    if (f->arity == 2) {
+      std::snprintf(worst_b, sizeof worst_b, "%a", s.worst_b);
+    }
     std::printf(
         "%-10s %10.4f %8.4f %16a %16s %16a %24a %10" PRIu64 " %10" PRIu64
         " %8.1f\n",
@@ -751,7 +750,7 @@ int main(int argc, char** argv) {
         s.max_error,
         s.numeric ? 100.0 * s.not_correctly_rounded / s.numeric : 0.0,
         s.worst_a,
-        worst_b.c_str(),
+        worst_b,
         s.worst_y,
         s.worst_r,
         s.special,
