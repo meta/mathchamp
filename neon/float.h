@@ -13,10 +13,14 @@
 #include <arm_neon_sve_bridge.h>
 #include <arm_sve.h>
 #endif
+#if defined(__ARM_FEATURE_SVE)
+#include "../sve/runtime.h"
+#endif
 
 #include "../vec_base.h"
 
 namespace mathlib {
+inline namespace MATHLIB_ABI {
 
 template <>
 class Vec<float> {
@@ -251,4 +255,5 @@ clamp(const Vec<float>& a, const Vec<float>& min, const Vec<float>& max) {
   return minimum(max, maximum(min, a));
 }
 
+} // namespace MATHLIB_ABI
 } // namespace mathlib
